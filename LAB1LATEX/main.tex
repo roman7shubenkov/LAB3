@@ -1,0 +1,254 @@
+
+\documentclass[8pt, twocolumn]{article}
+\usepackage{graphicx} % Required for inserting images
+\usepackage[utf8]{inputenc}
+\usepackage{sectsty}
+\usepackage{mathtools}
+
+\sectionfont{\centering} 
+\subsectionfont{\raggedright \textit}
+
+\graphicspath{ {images/} }
+
+\title{\vspace{-5em}\textbf{Evaluation Metrics and Multi-level GAN
+Approach for Medical Images}}
+
+\author{Galina Kovbasa\\ 
+\textit{Belarusian State University of Informatics and Radioelectronics}\\
+Minsk, Belarus\\
+g.kovbasa@gmail.com}
+\date{}
+
+\begin{document}
+
+\maketitle
+
+\textbf{\emph{Abstract}—This article examined methods for using GANs
+in medicine, their prospects, as well as problems with
+training generative adversarial networks associated with
+the increasing use of generated images for training other
+networks. The analysis of single-layer and multi-layer GANs
+concluded that although multi-layer GANs perform better
+statistically, they do not exactly match the distribution
+of the original dataset and, without medical supervision,
+such synthetic data should not be used when training new
+networks. Problems associated with the phenomenon of
+recursive learning, biased assessments of image realism,
+and non-optimized structures are considered. Approach is
+described in context of integrating generative adversarial
+network models into the OSTIS Technology based hybrid
+computer systems.}\par
+\textbf{\emph{Keywords}—Multi-level GANs, recursive learning, synthetic data}
+
+\section*{I. Introduction}
+
+Generative adversarial networks (GANs) are a remarkably popular technique for generating realistic synthetic
+data. Modern GANs can have different layers, backgrounds , complexity and be trained by semi-supervised
+and unsupervised learning. They gain their popularity because of the ability to implicitly modeling highdimensional data distributions. [1] GANs are of particular interest in the processing, classification and evaluation
+of medical images, in the future making it possible to
+speed up and improve the analysis of the results of
+magnetic resonance imaging, computed tomography, Xrays and others. This can be solved by integrating a GAN
+neural networks into the OSTIS Technology. [2]\par
+Integration with third-party technologies based on
+neural networks allows the development of universal
+hybrid systems. GANs are capable of not only processing
+images, but also creating new synthetic data on demand, which makes them valuable for creating datasets,
+anonymous educational materials, etc. GANs are actively
+changing during development and all these changes can
+be formalized in the OSTIS system using SC code. [3]\par
+Thus, network artifacts of the processes of creation,
+training and further tuning, such as numbers and types
+of layers, weights, activation functions, can be stored in a
+general form and saved, supporting further replenishment
+and expansion of the general knowledge base. [4] The
+OSTIS intelligent system is also capable of saving several
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.45\textwidth]{Screenshot 2025-09-07 155041}
+    \caption{Model collapsing. Over generations, the generated data
+begins to look unimodal.}
+    \label{fig:mesh1}
+\end{figure}
+
+versions of the same model for later use, even restoration
+from a previous point. [5]\\
+But one of the worst challenges facing GANs in
+medicine is that medical images are susceptible to various noise and artifacts common to different modalities
+and, what most important is, have a very little variety of
+datasets to be used. It should also be noted that much
+medical information is 3D structures, which can make it
+difficult to train a GAN on only 2D images.
+
+\subsection*{A. The recursive learning problem}
+
+No generative adversarial network can reliably recreate
+the distribution of the original sample data. It may make
+mistakes or recreate the same data, that is, clone it. We
+must train the network so that it does not go beyond the
+distribution, but also does not repeat the picture. This
+solution allows us to avoid modern problems with GAN.\par
+Generative adversarial networks are able to generate
+high-quality images on demand using the same distribution that is given, the score is also high. However, this
+does not mean that GAN can be used as a universal
+method or classifier, since it is impossible to assume
+that the distribution will be reliable or true. Likewise,
+the images produced by networks cannot be considered
+representative for training other networks.\par
+However, more and more people are using GANs for
+reconstruction and generation, but this only leads to the
+fact that it can be used for a training set, since the
+generated materials are in the public domain. As a result,
+the networks degenerate, and the results of reconstruction
+and generation deteriorate. And as a result, the so-called
+mode collapse occurs (Fig. 1). [6]\par
+This phenomenon (using generated images as training materials) is most dangerous for image generation,
+because in this case the networks mutually degrade.
+The problem of degradation of the second derivative
+of the loss of the original distribution leads to the fact
+that the learning network will take everything that the
+network gives without a critical attitude. It is particularly
+dangerous for GAN involved in the reconstruction of
+medical images. It is main case when a medical specialist
+plays a leading decisive role.\par
+At the moment there is no complete solution to this
+problem. The search for ideal hyperparameters or best
+evaluation metric is still ongoing. Degradation can only
+be prevented by correct data preparation and correct
+interpretation of data. Even in the case of realistic results,
+a specialist’s hand is still needed, otherwise it leads to
+the original problem. Partly, the problem of network
+degradation is related to the lack of training materials
+in the public domain, because all materials in one way
+or another relate to personal data, although they are as
+depersonalized as possible (but there is still a diagnosis
+verified by a specialist), which limits the number of
+networks available for training databases. In view of this
+fact, any decision of the GAN is only to some extent
+true.
+
+\subsection*{B. Evaluation of GAN}
+
+\textit{1) Density estimation:} Density estimation is a challenging unsupervised learning problem. Existing maximum likelihood approaches for density estimation are
+either limited or unable to generate high-quality samples. However, the lack of density estimation limits the
+application of sample data.\par
+Density estimates are needed in a wide range of practical computer vision problems, especially when the likelihood of the generated samples is critical. This occurs, for
+example, when it is important to simultaneously explore
+and optimize the search space, when confidence estimates
+of a hypothesis are required, or when control over the
+level of generalization is important. Typical sampling
+quality metrics are inadequate because the generative
+model may simply remember the data or miss important
+modes.\par
+Such methods are effective for determining whether
+a generative model has learned the correct statistics,
+but they are somewhat limited. Most techniques define
+the statistic to be zero if the generated GAN and the
+true samples belong to the same distribution. Difference
+between distributions is measured only on the basis
+of certain statistics, ignoring other. In particular, the
+manifold representation ignores the densities that the
+generator assigns to different parts of space, as well as
+whether the manifold is more abundant in regions around
+the true distribution.\par
+Alternative density estimators, such as auto-regressive
+models, stream methods, or non-parametric methods
+such as kernel density estimation (KDE), are either too
+computationally intensive or require significant neural
+network engineering [7].\par
+2) Log-likelihood: Log-likelihood is widely used to
+evaluate other families of generative models. On top of
+that, log-likelihood has been used before to demonstrate
+that a wide family of generative models assigns a greater
+likelihood to images outside of the training distribution.
+In [8] states that probability-controlled models that have
+much worse FID show better performance and overall
+distribution evaluation than state-of-the-art GANs. By
+evaluating GANs with low FIDs, we show that multilevel GANs are superior to single-level models in terms
+of average test log likelihood and generate subjectively
+better images on medical datasets. [9] indicates that
+AIS (Monte Carlo method that estimates an equation’s
+integral by utilizing various intermediate distributions) is
+accurate enough to make reliable comparisons between
+models and can compete with other alternative density
+estimators. There is no guarantee that such approximation
+metrics will hold for real data, although [9] found that
+the behavior of AIS closely matches real and simulated
+data.
+
+\subsection*{C. Multi-layer GAN}
+
+A multi-layer GAN, also can be called hierarchical or
+nested GAN, is a type of generative adversarial network
+(GAN), comprising with multiple networks of generators
+and discriminators organized in a hierarchical or nested
+structure. The main idea of multi-layer GANs is to
+improve the quality and variety of generated samples
+by using multiple layers of abstraction. By training
+generator and discriminator networks at different levels
+of abstraction, multi-layer GANs are able to learn more
+complex and diverse data distributions. In such a GAN,
+the generator network creates a sequence of samples
+that become increasingly refined and detailed, and the
+discriminator network evaluates the quality of these
+samples at each level of abstraction. Multi-layer GANs
+can be implemented using various architectures and
+techniques such as progressive growth, ladder networks,
+and recursive networks. These approaches differ in how
+they organize hierarchical or nested connections between
+networks of generators and discriminators, and in how
+they convey gradients and losses between layers.
+
+\section*{II. Related work}
+\subsection*{A. Preparing of the data}
+
+In order to evaluate the realism of images based
+on medical data, two sets of datasets, The Automated
+Cardiac Diagnosis Challenge (ACDC) [10] and The
+Indian Diabetic Retinopathy Image Dataset (IDRID) [11],
+were selected to evaluate the quality of synthetic image
+reproduction using GAN. These datasets were chosen not
+only because of the high quality of the various types of
+images, but also because of the low number of uses in
+GAN research.
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.45\textwidth]{Screenshot 2025-09-07 171456}
+    \caption{IDRiD images. From not affected to severe cases.}
+    \label{fig:mesh1}
+\end{figure}
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.45\textwidth]{Screenshot 2025-09-07 171501}
+    \caption{Figure 3. ACDC MRI image slices.}
+    \label{fig:mesh1}
+\end{figure}
+
+ACDC dataset contains 150 studies of short-axis cardiac cine MRI of the University Hospital of Dijon
+patience, 1902 2D slices for training and 1078 2D slices
+for testing [10]. The 516 photos in the IDRID collection
+include both pathological and normal retinal fundus [11].\par
+For the purpose of metrics analysis, we sampled a large
+number of images from each of our trained GANs to see
+how well it could learn the original data distribution.
+According to [12], although GANs are characterized
+by sensitivity to hyperparameters, a subset of GANs
+are characterized by their oversensitivity, as shown by
+the sharp change in FID score under different sets of
+hyperparameters.\par
+Firstly, evaluating set of hyperparameters require some
+computational time to acxhive best performs for all the
+GANs described below.\par
+Secondly, GANs are sensitive to the reference dataset:
+as it increases, image quality improves. To represent
+difference in GAN characteristics due to dataset size
+difference all estimation metrics will be evaluated on
+each dataset with different numbers of training samples.\par
+Each GAN described below produced a batch of two
+thousand images without additional post processing.
+
+\[r(\cos{\phi} + i\sin{\phi}) = re^{i\phi}\]
+
+\end{document}
